@@ -70,6 +70,33 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // Count PDF opens in GoatCounter as events named after the file (e.g. "papers/icc.pdf").
+    // Links are found here rather than tagged in the markup, so a new PDF link is counted
+    // without further changes. PDFs opened from outside the site are not seen by this script.
+    document.querySelectorAll("a[href]").forEach((link) => {
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin || !url.pathname.toLowerCase().endsWith(".pdf")) {
+            return;
+        }
+
+        const entry = link.closest(".section-list li");
+        const heading = entry ? entry.querySelector("strong") : null;
+        const countOpen = () => {
+            if (!window.goatcounter || !window.goatcounter.count) {
+                return;
+            }
+            window.goatcounter.count({
+                path: url.pathname.replace(/^\//, ""),
+                title: heading ? heading.textContent.replace(/\s+/g, " ").trim() : "CV",
+                event: true
+            });
+        };
+
+        // "auxclick" covers middle-click, which opens the file without firing "click".
+        link.addEventListener("click", countOpen);
+        link.addEventListener("auxclick", countOpen);
+    });
+
     document.querySelectorAll(".toggle-abstract").forEach((button) => {
         button.addEventListener("click", () => {
             const abstract = button.nextElementSibling;

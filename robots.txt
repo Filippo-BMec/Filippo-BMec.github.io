@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://filippo-bmec.github.io/sitemap.xml

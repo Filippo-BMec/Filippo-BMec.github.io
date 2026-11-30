@@ -4,15 +4,14 @@ Sito personale accademico di **Filippo Berti Mecocci**, ora organizzato in modal
 
 ## Struttura del progetto
 
-- `index.html`: home page e presentazione generale.
-- `about.html`: profilo accademico, background e attività didattiche (sezione Teaching).
-- `research.html`: pubblicazioni, lavori under review, working papers, dormant papers e tesi.
+- `index.html`: home page con profilo, interessi di ricerca, ricerca in evidenza, news e attività didattiche (sezione Teaching).
+- `research.html`: pubblicazioni, working papers (con lo stato accanto a ogni lavoro), tesi e altre pubblicazioni.
 - `CV.pdf`: versione del curriculum pubblicata e collegata dalla home page.
 - `update_cv.sh`: compila il repository LaTeX adiacente e aggiorna `CV.pdf`.
 - `style.css`: stile globale del sito (layout, tipografia, responsive, temi).
 - `site.js`: logica client-side (tema, toggle abstract, back-to-top).
 - `papers.html`, `projects.html`, `work-in-progress.html`: redirect verso `research.html` mantenuti per compatibilità con i vecchi URL.
-- `teaching.html`: redirect verso la sezione Teaching di `about.html`.
+- `about.html`, `teaching.html`: redirect verso la home (`index.html` e `index.html#teaching`).
 
 ## Funzionalità principali
 
@@ -60,9 +59,9 @@ Lo script:
 
 1. copia `../CV/main.pdf` nel sito come `CV.pdf`;
 2. verifica che i due PDF coincidano;
-3. aggiorna il parametro di versione dei link al CV nelle tre pagine principali, evitando che il browser mostri una vecchia copia in cache.
+3. aggiorna il parametro di versione dei link al CV nelle due pagine principali (`index.html` e `research.html`), evitando che il browser mostri una vecchia copia in cache.
 
-Con `--publish` lo script aggiunge al commit anche le tre pagine HTML principali: se contengono altre modifiche non ancora committate, conviene committarle prima.
+Con `--publish` lo script aggiunge al commit anche le due pagine HTML principali: se contengono altre modifiche non ancora committate, conviene committarle prima.
 
 Per compilare prima i sorgenti LaTeX:
 

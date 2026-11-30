@@ -46,30 +46,30 @@ body {
     color: var(--text);
     line-height: 1.6;
     background-color: var(--bg);
-    padding: 28px 20px 40px;
+    /* Bottom padding leaves room for the fixed back-to-top button below the footer. */
+    padding: 0 20px 76px;
 }
 
 .site-shell {
-    width: min(960px, 100%);
+    width: min(780px, 100%);
     margin: 0 auto;
 }
 
 /* ── Nav ─────────────────────────────── */
 .site-nav {
     position: sticky;
-    top: 12px;
+    top: 0;
     z-index: 10;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px 24px;
-    padding: 12px 16px;
-    margin-bottom: 22px;
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    /* Slightly wider than the column so the hero card's offset shadow scrolls underneath. */
+    margin: 0 -4px 30px;
+    padding: 14px 4px 12px;
+    background: var(--bg);
+    border-bottom: 1.5px solid var(--border);
 }
 
 .brand {
@@ -116,7 +116,7 @@ body {
 
 /* ── Page Hero ───────────────────────── */
 .page-hero {
-    margin-bottom: 20px;
+    margin-bottom: 44px;
     padding: 24px;
     background: var(--surface);
     border: 1.5px solid var(--border);
@@ -124,8 +124,20 @@ body {
     box-shadow: var(--shadow);
 }
 
+/* Inner pages open with a plain title, not a card. */
+.page-hero-sm {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
 .page-hero-sm h1 {
     margin-bottom: 6px;
+}
+
+.text-content > p + p {
+    margin-top: 10px;
 }
 
 .header-content {
@@ -180,17 +192,11 @@ h2 {
 /* ── Main Grid ───────────────────────── */
 main {
     display: grid;
-    gap: 20px;
+    gap: 44px;
 }
 
-/* ── Content Card ────────────────────── */
-.content-card {
-    padding: 24px;
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
+/* ── Sections ────────────────────────── */
+/* Sections sit directly on the page: a heading with a rule, no box. */
 
 .content-card p + p {
     margin-top: 10px;
@@ -198,8 +204,10 @@ main {
 
 /* Keep long prose at a comfortable line length. */
 .text-content > p,
-.content-card > p {
-    max-width: 70ch;
+.content-card > p,
+.section-list p,
+.news-list p {
+    max-width: 76ch;
 }
 
 /* ── Links ───────────────────────────── */
@@ -254,40 +262,7 @@ a:hover {
 /* Keep anchored sections and papers clear of the sticky nav. */
 section[id],
 li[id] {
-    scroll-margin-top: 96px;
-}
-
-/* ── Section Jump ────────────────────── */
-.section-jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 16px;
-}
-
-.section-jump a {
-    font-family: var(--mono);
-    padding: 5px 10px;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface-solid);
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    transition: border-color 0.15s, color 0.15s;
-}
-
-.section-jump a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-.section-jump span {
-    margin-left: 4px;
-    color: var(--accent);
+    scroll-margin-top: 84px;
 }
 
 /* ── Paper Links ─────────────────────── */
@@ -348,7 +323,8 @@ li[id] {
     display: block;
 }
 
-.abstract {
+/* Scoped to .section-list so it outranks the muted `.section-list p` rule. */
+.section-list .abstract {
     color: var(--text);
     font-size: 1rem;
     line-height: 1.6;
@@ -414,22 +390,25 @@ li[id] {
 
 /* ── Footer ──────────────────────────── */
 .site-footer {
-    margin-top: 20px;
-    padding: 16px 20px;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--shadow);
+    margin-top: 48px;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
+/* ── Profile Icons ───────────────────── */
 .social-icons {
     display: flex;
-    justify-content: center;
     gap: 16px;
+    margin-top: 12px;
 }
 
 .social-icons a {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     text-decoration: none;
     color: var(--muted);
     transition: color 0.15s;
@@ -467,6 +446,11 @@ li[id] {
     .site-nav {
         position: static;
     }
+
+    section[id],
+    li[id] {
+        scroll-margin-top: 16px;
+    }
 }
 
 @media (max-width: 640px) {
@@ -475,10 +459,12 @@ li[id] {
         padding-right: 14px;
     }
 
-    .page-hero,
-    .content-card,
-    .site-footer {
+    .page-hero {
         padding: 16px;
+    }
+
+    .page-hero-sm {
+        padding: 0;
     }
 
     .profile-photo {

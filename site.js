@@ -35,6 +35,17 @@ document.addEventListener("DOMContentLoaded", () => {
         updateBackToTop();
     }
 
+    // GitHub Pages stamps every file with the time of the last deploy, so the
+    // footer date follows each push without being edited by hand.
+    const lastUpdated = document.querySelector(".last-updated");
+    const modified = new Date(document.lastModified);
+    if (lastUpdated && !Number.isNaN(modified.getTime())) {
+        const stamp = lastUpdated.querySelector("time");
+        stamp.dateTime = modified.toISOString().slice(0, 10);
+        stamp.textContent = modified.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+        lastUpdated.hidden = false;
+    }
+
     const EMAIL_ADDRESSES = {
         unipr: [
             102, 105, 108, 105, 112, 112, 111, 46,
